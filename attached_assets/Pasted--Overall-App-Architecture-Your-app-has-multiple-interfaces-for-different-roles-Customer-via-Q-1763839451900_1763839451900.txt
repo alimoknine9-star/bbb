@@ -1,0 +1,306 @@
+🏗️ Overall App Architecture
+
+Your app has multiple interfaces for different roles:
+
+Customer (via QR code at tables)
+
+Waiter / Staff
+
+Kitchen / Chef
+
+Cashier / Payment Staff
+
+Admin (Restaurant Manager)
+
+The system shares a backend that handles:
+
+Orders
+
+Table status
+
+Menu & QR codes
+
+Payment & billing
+
+Order history
+
+Cancellations
+
+The frontend is role-specific:
+
+Customers use mobile web (via QR code)
+
+Waiters / Cashiers / Kitchen / Admin use desktop/tablet web or apps
+
+The database tracks:
+
+Tables
+
+Orders & items
+
+Menu & pricing
+
+Order history & timestamps
+
+Table status
+
+User accounts & roles
+
+1️⃣ Customer Screen (QR-Code Table Interface)
+How it works:
+
+Customer scans a QR code on their table → opens a mobile web page.
+
+The QR code contains a unique Table ID, which links the session to a specific table.
+
+The page shows the menu with items, categories, and suggested dishes.
+
+Features:
+
+Menu browsing
+
+Categories: appetizers, mains, drinks, desserts, specials
+
+Pictures, descriptions, and prices
+
+Optional “Chef’s recommendation” or daily specials
+
+Cart / Order system
+
+Add multiple items
+
+See subtotal
+
+Optional notes per item (e.g., “no salt”)
+
+Submit order
+
+Order status = “Pending Waiter Confirmation”
+
+Waiter must validate before sending to kitchen
+
+View current tab
+
+Shows current confirmed orders, status, and total
+
+Updates dynamically as waiter confirms items
+
+Call Waiter
+
+Sends a notification to waiter if help is needed
+
+Example: requesting item cancellation or extra items
+
+Optional:
+
+Split bill view (if allowed)
+
+Ratings / feedback for dishes
+
+2️⃣ Waiter / Staff Screen
+How it works:
+
+Waiter logs in and sees a dashboard of tables:
+
+Status: Free, Occupied, Reserved, Waiting to Pay
+
+The waiter is responsible for:
+
+Confirming orders
+
+Handling cancellations
+
+Managing table assignment
+
+Features:
+
+Table Management
+
+Mark tables as: Free, Occupied, Reserved
+
+Assign new customers to tables
+
+Order Management
+
+View incoming orders from tables (Pending Confirmation)
+
+Validate orders with customers
+
+Confirm orders → sent to kitchen
+
+Modify orders if allowed (before kitchen starts)
+
+Cancellations
+
+Receive customer requests
+
+Check item status
+
+If “Queued / Pending” → cancelable
+
+If “Preparing / Almost Ready / Delivered” → cannot cancel
+
+Update the tab and notify kitchen if item is canceled
+
+Notifications
+
+New table assigned
+
+New orders waiting confirmation
+
+Customer calls
+
+Optional:
+
+Add manual orders for walk-ins
+
+Add discounts / promo codes
+
+3️⃣ Kitchen / Chef Screen
+How it works:
+
+Kitchen staff sees a real-time queue of confirmed orders
+
+Each order is linked to a table number
+
+Items show preparation status (Queued → Preparing → Almost Ready → Ready → Delivered)
+
+Features:
+
+Order Queue
+
+Sorted by order time or priority
+
+Each item shows: Table, Notes (allergies, special requests)
+
+Item-level control for tracking
+
+Preparation Status Update
+
+Start preparing → status = “Preparing”
+
+Item almost done → “Almost Ready”
+
+Item ready → “Ready”
+
+Notifications
+
+Alert when new confirmed orders arrive
+
+View history
+
+Optional: past prepared items for reference
+
+4️⃣ Cashier / Payment Screen
+How it works:
+
+Cashier logs in and sees all tables with open tabs
+
+Handles payment and closing tables
+
+Features:
+
+Open tab display
+
+Show all items, timestamps, and prices
+
+Reflect cancellations done by waiter
+
+Show table status (Occupied / Waiting to Pay)
+
+Payment processing
+
+Cash, card, digital wallet options
+
+Calculate total automatically
+
+Split bill if needed
+
+Close table
+
+Press PAID → clears the table’s tab
+
+Table status = Free for new customers
+
+History & reporting
+
+View past payments, orders, and totals
+
+Export data for accounting
+
+5️⃣ Admin / Manager Screen
+How it works:
+
+Admin manages the entire system
+
+Can configure menu, tables, QR codes, users, and roles
+
+Features:
+
+Menu Management
+
+Add / edit / delete items
+
+Categories, prices, images, special tags
+
+Enable/disable items temporarily
+
+QR Code Management
+
+Generate QR codes for each table
+
+Assign table IDs automatically
+
+Export printable QR codes
+
+Table Management
+
+Configure number of tables, table capacity
+
+Optional reservation rules
+
+User Management
+
+Add / remove waiters, kitchen staff, cashiers
+
+Assign roles and permissions
+
+Reports & Analytics
+
+Daily/weekly sales report
+
+Popular items
+
+Peak hours
+
+Order cancellations
+
+Settings
+
+Taxes, service charges
+
+Notification settings
+
+System-wide configurations
+
+⚙️ Workflow Summary Across All Roles
+
+Customer: Scan QR → Browse → Submit order → Call waiter if needed
+
+Waiter: Validate order → Confirm → Handle cancellations → Notify kitchen
+
+Kitchen: Prepare confirmed items → Update status → Notify waiter if needed
+
+Cashier: Receive table → Show tab → Process payment → Mark PAID → Free table
+
+Admin: Configure menu, tables, QR codes, users → View reports
+
+✅ Key Notes
+
+Status-driven workflow: Every action depends on item & table status, which prevents mistakes.
+
+Dynamic updates: All screens update in real-time.
+
+Cancellations: Only waiter-controlled and status-dependent.
+
+Table-centric system: All actions are tied to table IDs, preventing errors.
